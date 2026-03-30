@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kopi Kagen - Kopi premium Indonesia yang bikin kamu kangen lagi. Terinspirasi dari budaya ngopi Indonesia.">
+    <title>Kopi Kagen | Kopi yang Bikin Kangen Lagi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+        
+        .tailwind-ready {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(139, 69, 19, 0.75), rgba(139, 69, 19, 0.85)), url('hero.jpg') center/cover no-repeat;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #f59e0b;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 25px 25px 0 -10px #f59e0b;
+        }
+    </style>
+</head>
+<body class="tailwind-ready">
+    <!-- NAVBAR -->
+    <nav class="bg-[#3C2F2F] text-white sticky top-0 z-50 shadow-xl">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-amber-400 rounded-2xl flex items-center justify-center text-[#3C2F2F] text-3xl rotate-12">
+                    ☕
+                </div>
+                <h1 class="heading-font text-3xl font-bold tracking-tighter">Kopi Kagen</h1>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#beranda" class="nav-link text-white hover:text-amber-300">BERANDA</a>
+                <a href="#menu" class="nav-link text-white hover:text-amber-300">MENU</a>
+                <a href="#lokasi" class="nav-link text-white hover:text-amber-300">LOKASI</a>
+                <a href="#cerita" class="nav-link text-white hover:text-amber-300">CERITA KAMI</a>
+                <a href="#delivery" class="nav-link text-white hover:text-amber-300">PESAN ANTAR</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="pesanSekarang()" 
+                        class="bg-amber-400 hover:bg-amber-500 text-[#3C2F2F] font-semibold px-6 py-3 rounded-3xl flex items-center gap-2 shadow-lg shadow-amber-500/30">
+                    <i class="fas fa-coffee"></i>
+                    PESAN SEKARANG
+                </button>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+                    <i class="fas fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#3C2F2F] border-t border-amber-900 px-6 py-4">
+            <div class="flex flex-col gap-4 text-sm font-medium">
+                <a href="#beranda" onclick="toggleMobileMenu()" class="py-2">BERANDA</a>
+                <a href="#menu" onclick="toggleMobileMenu()" class="py-2">MENU</a>
+                <a href="#lokasi" onclick="toggleMobileMenu()" class="py-2">LOKASI</a>
+                <a href="#cerita" onclick="toggleMobileMenu()" class="py-2">CERITA KAMI</a>
+                <a href="#delivery" onclick="toggleMobileMenu()" class="py-2">PESAN ANTAR</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="hero-bg h-screen flex items-center text-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-6 py-2 rounded-3xl text-sm font-medium">
+                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    OPEN 24 JAM • PURWOKERTO
+                </div>
+                
+                <h1 class="heading-font text-6xl md:text-7xl font-bold leading-none tracking-tighter">
+                    KOPI YANG<br>BUKIN KAMU<br><span class="text-amber-300">KANGEN LAGI</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl max-w-lg text-amber-100">
+                    Kopi Kagen – premium arabica Indonesia yang disajikan dengan cinta. 
+                    Terinspirasi dari budaya ngopi Indonesia yang hangat dan penuh cerita.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="pesanSekarang()" 
+                            class="bg-amber-400 hover:bg-amber-500 text-[#3C2F2F] font-bold text-lg px-10 py-5 rounded-3xl flex items-center gap-3 shadow-2xl shadow-amber-500/40">
+                        <i class="fas fa-mug-hot text-2xl"></i>
+                        PESAN SEKARANG
+                    </button>
+                    <a href="#menu" 
+                       class="border-2 border-white hover:bg-white hover:text-[#3C2F2F] font-bold text-lg px-10 py-5 rounded-3xl flex items-center gap-3">
+                        LIHAT MENU LENGKAP
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERITA KAMI -->
+    <section id="cerita" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <span class="uppercase tracking-[3px] text-amber-600 text-sm font-medium">Dari Purwokerto dengan cinta</span>
+                    <h2 class="heading-font text-5xl font-bold text-[#3C2F2F] leading-none mt-3">
+                        Kenangan yang<br>baru dimulai
+                    </h2>
+                    <p class="mt-8 text-lg text-gray-600 leading-relaxed">
+                        Terinspirasi dari budaya ngopi Indonesia yang kaya akan cerita, Kopi Kagen lahir di Purwokerto untuk menghadirkan pengalaman kopi premium yang autentik, hangat, dan penuh rasa.
+                    </p>
+                </div>
+                
+                <div class="md:col-span-7 grid grid-cols-2 gap-6">
+                    <div class="bg-[#3C2F2F] text-white p-8 rounded-3xl">
+                        <i class="fas fa-seedling text-4xl mb-6 text-amber-400"></i>
+                        <h4 class="font-semibold text-2xl">Biji Kopi Premium</h4>
+                        <p class="mt-3 text-amber-100">100% arabica Indonesia dari lereng Gunung Slamet & dataran tinggi Jawa Tengah.</p>
+                    </div>
+                    <div class="bg-amber-50 p-8 rounded-3xl">
+                        <i class="fas fa-heart text-4xl mb-6 text-amber-600"></i>
+                        <h4 class="font-semibold text-2xl text-[#3C2F2F]">Dibuat dengan Cinta</h4>
+                        <p class="mt-3 text-gray-700">Barista terlatih yang selalu menyapa dengan senyuman khas Indonesia.</p>
+                    </div>
+                    <div class="bg-amber-50 p-8 rounded-3xl">
+                        <i class="fas fa-leaf text-4xl mb-6 text-amber-600"></i>
+                        <h4 class="font-semibold text-2xl text-[#3C2F2F]">Ramah Lingkungan</h4>
+                        <p class="mt-3 text-gray-700">Kemasan 100% recyclable & program tanam pohon setiap 1000 gelas.</p>
+                    </div>
+                    <div class="bg-[#3C2F2F] text-white p-8 rounded-3xl">
+                        <i class="fas fa-clock text-4xl mb-6 text-amber-400"></i>
+                        <h4 class="font-semibold text-2xl">Fresh Every Day</h4>
+                        <p class="mt-3 text-amber-100">Panggang harian, disajikan dalam 2 menit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SIGNATURE -->
+    <section id="menu" class="py-20 bg-[#3C2F2F] text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-amber-400 uppercase text-sm font-medium tracking-widest">Signature Series</span>
+                    <h2 class="heading-font text-5xl font-bold">Menu yang bikin kangen</h2>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Menu 1: Kagen Latte -->
+                <div class="card-hover bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl overflow-hidden">
+                    <div class="h-56 bg-[url('menu1.jpg')] bg-cover bg-center"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between">
+                            <h4 class="font-semibold text-xl">Kagen Latte</h4>
+                            <span class="text-amber-400 font-bold">Rp 28.000</span>
+                        </div>
+                        <p class="text-sm text-amber-200 mt-1">Espresso + susu oat + caramel salted</p>
+                    </div>
+                </div>
+                
+                <!-- Menu 2: Avocado Coffee -->
+                <div class="card-hover bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl overflow-hidden">
+                    <div class="h-56 bg-[url('menu2.jpg')] bg-cover bg-center"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between">
+                            <h4 class="font-semibold text-xl">Avocado Coffee</h4>
+                            <span class="text-amber-400 font-bold">Rp 32.000</span>
+                        </div>
+                        <p class="text-sm text-amber-200 mt-1">Kopi hitam + alpukat segar + madu</p>
+                    </div>
+                </div>
+                
+                <!-- Menu 3: Kopi Susu Gula Aren -->
+                <div class="card-hover bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl overflow-hidden">
+                    <div class="h-56 bg-[url('menu3.jpg')] bg-cover bg-center"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between">
+                            <h4 class="font-semibold text-xl">Kopi Susu Gula Aren</h4>
+                            <span class="text-amber-400 font-bold">Rp 25.000</span>
+                        </div>
+                        <p class="text-sm text-amber-200 mt-1">Signature kopi khas Indonesia</p>
+                    </div>
+                </div>
+                
+                <!-- Menu 4: Matcha Kagen -->
+                <div class="card-hover bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl overflow-hidden">
+                    <div class="h-56 bg-[url('menu4.jpg')] bg-cover bg-center"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between">
+                            <h4 class="font-semibold text-xl">Matcha Kagen</h4>
+                            <span class="text-amber-400 font-bold">Rp 29.000</span>
+                        </div>
+                        <p class="text-sm text-amber-200 mt-1">Matcha premium + espresso shot</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOKASI -->
+    <section id="lokasi" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="heading-font text-center text-5xl font-bold text-[#3C2F2F] mb-4">Temukan kami di Purwokerto</h2>
+            <p class="text-center text-gray-500 mb-12">Cabang pertama & satu-satunya • Belum ada cabang lain</p>
+            
+            <div class="max-w-md mx-auto">
+                <div class="border border-gray-200 rounded-3xl p-8 hover:border-amber-400 text-center">
+                    <h4 class="font-semibold text-2xl">Kopi Kagen Purwokerto</h4>
+                    <p class="text-sm text-gray-500 mt-3">Jl. Jendral Sudirman No. 45, Purwokerto, Jawa Tengah</p>
+                    <p class="text-sm text-emerald-600 font-medium mt-1">Buka 24 Jam • Parkir Luas</p>
+                    <a href="https://maps.google.com" target="_blank" class="mt-8 inline-flex items-center gap-2 text-amber-600 hover:text-amber-700 font-medium text-lg">
+                        <i class="fas fa-map-marker-alt"></i> Lihat di Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DELIVERY -->
+    <section id="delivery" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="px-4 py-1 bg-emerald-100 text-emerald-700 rounded-3xl text-sm font-medium">DELIVERY CEPAT</span>
+                <h2 class="heading-font text-5xl font-bold mt-4 text-[#3C2F2F]">Pesan Antar Instan</h2>
+                <p class="mt-6 text-xl text-gray-600 max-w-lg mx-auto">
+                    Kopi Kagen langsung sampai di depan pintu kamu!<br>
+                    Pilih GrabFood, GoFood, atau ShopeeFood.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <a href="https://grab.com/id/food" target="_blank" class="card-hover group block bg-white border-2 border-orange-400 hover:border-orange-500 rounded-3xl p-8 text-center shadow-lg">
+                    <div class="flex justify-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center text-white text-5xl font-black">GRAB</div>
+                    </div>
+                    <h4 class="text-2xl font-semibold text-orange-500">GrabFood</h4>
+                    <p class="text-gray-500 mt-2">Antar super cepat</p>
+                </a>
+                
+                <a href="https://gojek.com/gofood" target="_blank" class="card-hover group block bg-white border-2 border-green-400 hover:border-green-500 rounded-3xl p-8 text-center shadow-lg">
+                    <div class="flex justify-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-2xl flex items-center justify-center text-white text-5xl font-black">GO</div>
+                    </div>
+                    <h4 class="text-2xl font-semibold text-green-500">GoFood</h4>
+                    <p class="text-gray-500 mt-2">Hemat ongkir</p>
+                </a>
+                
+                <a href="https://shopee.co.id/food" target="_blank" class="card-hover group block bg-white border-2 border-red-400 hover:border-red-500 rounded-3xl p-8 text-center shadow-lg">
+                    <div class="flex justify-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-red-400 to-pink-500 rounded-2xl flex items-center justify-center text-white text-5xl font-bold">🍜</div>
+                    </div>
+                    <h4 class="text-2xl font-semibold text-red-500">ShopeeFood</h4>
+                    <p class="text-gray-500 mt-2">Voucher & gratis ongkir</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#3C2F2F] text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-5 gap-y-10">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 text-3xl mb-6">
+                        <div class="w-10 h-10 bg-amber-400 rounded-2xl flex items-center justify-center text-[#3C2F2F] rotate-12">☕</div>
+                        <span class="heading-font">Kopi Kagen</span>
+                    </div>
+                    <p class="text-amber-200 max-w-xs">
+                        Kopi yang bikin kamu kangen lagi.<br>
+                        Terinspirasi dari budaya ngopi Indonesia
+                    </p>
+                    <p class="text-xs text-amber-400 mt-8">Website kelas premium by <span class="font-semibold">ladingproai.my.id</span></p>
+                </div>
+                
+                <div>
+                    <h6 class="uppercase text-xs mb-4 tracking-widest text-amber-400">Navigasi</h6>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#menu" class="hover:text-amber-300">Menu</a></li>
+                        <li><a href="#lokasi" class="hover:text-amber-300">Lokasi</a></li>
+                        <li><a href="#cerita" class="hover:text-amber-300">Cerita Kami</a></li>
+                        <li><a href="#delivery" class="hover:text-amber-300">Pesan Antar</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h6 class="uppercase text-xs mb-4 tracking-widest text-amber-400">Hubungi Kami</h6>
+                    <ul class="space-y-3 text-sm">
+                        <li>WA: 0812-3456-7890</li>
+                        <li>Email: hello@kopikagen.id</li>
+                        <li>Purwokerto, Jawa Tengah</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 mt-16 pt-8 text-xs flex flex-col md:flex-row justify-between items-center text-amber-200">
+                <p>© 2026 Kopi Kagen • Semua hak dilindungi</p>
+                <p class="text-amber-400">Made with ❤️ for you by Grok</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        }
+        
+        function pesanSekarang() {
+            const message = "Halo Kopi Kagen Purwokerto! Saya ingin pesan sekarang 🥳\n\nNama: \nPesanan: \nAlamat: ";
+            const wa = "https://wa.me/6281234567890?text=" + encodeURIComponent(message);
+            window.open(wa, '_blank');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
